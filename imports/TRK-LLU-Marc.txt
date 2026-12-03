@@ -1,0 +1,201 @@
+70,000 Light-Years from Home	D+
+Andromedan Automatons	C+ synergy
+Assembly Specialist	B-
+Brad Boimler, Eager Ensign	C+
+Command Decision	C+
+Command Subadjunct	C+
+Conquest Mission	D
+DOT-7 Repair Squad	D+
+Dr. McCoy, Surly Surgeon	C-
+Emergency Medical Hologram	C+ synergy
+Federation Field Medic	C
+Free Borg Revolutionaries	C
+Ghost of Illyria	C+ synergy
+Hologram Janeway	C
+Malfunctioning Holodeck	B-
+The Measure of a Man	D+ build-around
+Oberth-Class Starship	C
+Pet Sehlat	D+
+Picard, Leading by Example	C
+Pure Energy	D
+Rutherford, Upgraded Ensign	B+ synergy
+Saavik, Stoic Student	C+
+Set Phasers to . . .	D
+Shields Up!	C
+Shuttle Ace	D+
+Tactical Officer	D+
+Test of Conviction	D
+There's Coffee in that Nebula	B-
+Una Chin-Riley, Number One	D+
+U.S.S. Excelsior, Cutting Edge	C
+Vexing Drone	D+
+Anthropological Mission	D+
+Cetacean Ops	D+
+Cloak and Phaser	B- build-around
+Cloistered Telepath	C
+Consider the Prime Directive	C
+Data, New Life	C+
+Dominion Saboteur	D
+Emergency Holographic Crew	C-
+Energize	C
+Ensign Pavel Chekov	C+
+Enterprise NX-01	D+
+Federation Probe	C
+Guidance Failure	C
+Highly Illogical	D+
+Hoshi Sato, Exolinguist	B-
+Humpback Whales	C
+Interstellar Effigy	B-
+Jett Reno, Problem Solver	C-
+Make It So	B
+Marooned	C
+Melkotian Adjudicator	C
+Open Communications	C
+Rules of Acquisition	D- synergy
+Starfleet Spanner Jockey	D+
+Suurok-Class Science Vessel	C+
+Suus Mahna Practitioner	D
+Test of Priorities	C
+Those Old Scientists	D-
+V'Ger, the Intruder	B-
+Vulcan Mind-Meld	C-
+Zefram Cochrane, Warp Pioneer	C synergy
+Assault Drone	C- synergy
+Automated Warfare System	C-
+Bat'leth	C
+Battle-Scarred Survivalist	D+
+Blastoneuron	C synergy
+Cha'DIch Investigator	C-
+Collective Drone	C+ synergy
+Commander Raffi Musiker	C+
+D'Ghor Bloodletter	C+
+De-evolve	D+ synergy
+Eject the Warp Core	C+
+Fugitive Listener	C+
+Gabriel Lorca, Mirror Menace	C-
+A Good Day to Die	D
+He's Dead, Jim	B-
+Hive Mind Coprocessor	C
+Impossible Choice	C
+In the Pale Moonlight	B
+Obsidian Order Operative	D+
+Organic Avulsion Unit	D+
+Pattern Buffer Preservation	B-
+Relentless Drednok	C
+Resistance Is Futile	C+
+Rogue Artificial Intelligence	C
+Storied Veteran	C-
+Stray from History	D
+Tal Shiar Operative	C-
+Tell Me What You See	C-
+Tenacious Drone	C
+Test of Loyalty	C
+Vengeance Mission	D-
+Academy Instructor	B- synergy
+Beckett Mariner, Impetuous Ensign	C
+Boarding Action	C
+Cantankerous Captain	C- synergy
+Captain Michael Burnham	C
+Captain's Tutelage	D-
+Dahar Master	C synergy
+Erica Ortegas, Plucky Pilot	D
+Exploratory Mission	D+
+Genesis Effect	C
+Horta	C-
+Khaaaaaaaaaaaannn!	C+
+Khan, Despot by Design	B
+La'An Noonien-Singh, Security	C
+Munitions Enthusiast	B
+The Naked Time	C- synergy
+Perils of the Past	C-
+Planetary Bombardment	C
+Planetary Patrol	C-
+Plasma Cascade	C
+Ravenous Cosmozoan	B-
+Reckless Impulse	C-
+Red Alert!	F
+Sarcophagus, Ship of the Dead	C+
+Savvy Profiteer	C+
+Silicate Surveyor	C
+Starfleet Security	C- synergy
+Tal Shiar Analyst	D+
+Targ Wrangler	C-
+Test of Identity	C- synergy
+Transporter Malfunction	B
+Adversary by Algorithm	B
+Amok Time	C+
+Astute Terraformer	C-
+Cold-Blooded Crew	C
+Common Goal	C
+Culber and Stamets, Star-Crossed	C-
+Dathon and Picard at El-Adrel	D+
+David and Carol Marcus, Creators	B
+Dominion Assault Force	C
+Dominion Supervisor	C-
+Final Frontier	D+
+First Contact	C
+Hologram Stalker	B+
+I'm a Doctor, Not a . . .	D+
+Jake Sisko, War Correspondent	C build-around
+Moopsy	C-
+Mugato	C+
+Neelix, Moral Support	C
+Photosynthetic Physician	D+
+Saru, Unthreatened	D+
+Saurian Explorer	C-
+Species 8472	B
+Support Mission	D-
+Sylvia Tilly, Joy of Discovery	C+
+Syndicate Liquidators	C+
+Temporal Conqueror	C+
+Test of Courage	F sideboard
+U.S.S. Voyager, Lone Wanderer	B
+Warp Speed	C- synergy
+Xenobotanist	C
+Xindi Surveyors	C-
+Cleveland Booker, Empath	C-
+Constable Odo	B
+Dal R'El, Augment Orphan	C
+Daniels, Temporal Agent	B
+The Doctor, EMH	C
+The Duras Sisters	B
+D'Vana Tendi, Optimistic Ensign	C-
+Gray and Adira, Forever Joined	D
+Hemmer, Fixing What Is Broken	B
+Kirk, Commanding Officer	C-
+Locutus, the One Who Speaks	B+
+Lore, Positronic Provocateur	D+
+L'Rell, Fierce Visionary	C
+Phlox, Unorthodox Doctor	C+ synergy
+Seven of Nine	C+
+Spock, Always Your Friend	B+
+The Traveler	B-
+Vash, Freelance Archaeologist	B- synergy
+Worf, Honor-Bound Warrior	C-
+Zero, Incorporeal Sensate	C+
+Class-F Shuttlecraft	C
+Combadge	D-
+Cybernetic Specialist	D+
+Isolinear Processor	D+
+Sickbay	C
+Tea, Earl Grey, Hot	D+
+Tricorder	C-
+Type-2 Phaser	D+
+U.S.S. Cerritos, Following Up	C+
+Warp Core	D+
+Andoria	C+
+Artificial Anomaly	C-
+Bajor	C+
+Cardassia Prime	C+
+Earth, Sector 001	C+
+Ferenginar	C+
+Gaseous Anomaly	C
+Orion	C+
+Qo'noS	C+
+Risa	C+
+Romulus	C+
+Spatial Anomaly	C
+Subspace Anomaly	C
+Temporal Anomaly	C+
+Unexplored Territory	C- synergy
+Vulcan	C+

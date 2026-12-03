@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set Review Desk</title>
+<style>
+:root{--bg:#f3f1ee;--panel:#fff;--fg:#1f1d1a;--muted:#6d675f;--line:#ddd7cf;--accent:#7a3fb0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#17161a;--panel:#222027;--fg:#ece8f0;--muted:#9a94a3;--line:#36333c;--accent:#b88be0;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif}
+header,main{padding:12px 16px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:2}
+h1{font-size:16px;margin:0 12px 0 0}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:4px 6px}
+button{cursor:pointer}button:hover{border-color:var(--accent)}
+#views button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
+details{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+textarea.paste{width:100%;min-height:120px;box-sizing:border-box}
+table{border-collapse:collapse;margin-top:8px}td,th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card img{width:100%;border-radius:4.75%/3.5%;aspect-ratio:488/680;object-fit:cover;background:var(--line)}
+.card textarea{width:100%;box-sizing:border-box;min-height:44px;resize:vertical}
+.rater{display:flex;flex-direction:column;gap:3px}
+.who{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px}
+.tagbox{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.tagchips{display:contents}
+.tagbox input{flex:1;min-width:70px;font-size:12px}
+.tag{display:inline-flex;border:1px solid var(--accent);border-radius:10px;overflow:hidden;font-size:12px}
+.tag button{border:0;border-radius:0;padding:1px 6px;background:transparent;color:var(--accent)}
+.tag button:hover,.tag button:focus-visible{background:var(--accent);color:var(--panel)}
+.tag button[data-rm]{padding:1px 5px;border-left:1px solid var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:10px;padding:1px 7px;color:var(--muted)}
+.chip b{color:var(--fg)}
+.muted{color:var(--muted)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-block:12px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
+.chart h3{margin:0 0 8px;font-size:14px}
+.bar-row{display:grid;grid-template-columns:52px 1fr 64px;gap:8px;align-items:center;padding:3px 0}
+.bar-row:hover{background:var(--bg)}
+.track{height:14px;border-left:1px solid var(--line)}
+.bar{height:100%;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px}
+.val{font-variant-numeric:tabular-nums;text-align:right}
+.pip{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;border:1px solid #0004;margin-right:2px}
+.pip-W{background:#f6efcf;color:#3a3420}.pip-U{background:#3f78c0;color:#fff}.pip-B{background:#3a3340;color:#fff}.pip-R{background:#cf4436;color:#fff}.pip-G{background:#3c8a4f;color:#fff}
+.tablewrap{overflow-x:auto}
+button.th{border:0;background:none;padding:0;font-weight:600;white-space:nowrap}
+button.th:hover,button.th:focus-visible{color:var(--accent)}
+.tier{display:grid;grid-template-columns:44px repeat(7,minmax(130px,1fr));gap:2px}
+.tier>div{background:var(--panel);padding:3px 4px;display:flex;flex-direction:column;gap:1px;min-height:22px}
+.tier>.th{background:none;font-weight:600;align-items:center;min-height:0}
+.tier>.tl{font-weight:700;font-size:16px;align-items:center;justify-content:center;color:#1f1d1a}
+.tc{font-size:12px;line-height:1.35;padding:0 4px;border-left:3px solid var(--r);border-radius:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+.tc:hover{background:var(--bg)}
+.tc[draggable=true]{cursor:grab}
+.r-common{--r:#888}.r-uncommon{--r:#8fb3c9}.r-rare{--r:#d4af37}.r-mythic{--r:#e0562b}
+.tier .over{outline:2px dashed var(--accent);outline-offset:-2px}
+#tierPrev{position:fixed;z-index:5;display:flex;gap:8px;align-items:flex-start;max-width:min(470px,calc(100vw - 32px));pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 6px 20px #0006}
+#tierPrev[hidden]{display:none}
+#tierPrev img{width:230px;flex:none;border-radius:4.75%/3.5%;display:block}
+#tierPrev>div{min-width:150px;max-width:210px;font-size:12px}
+#tierPrev table{margin:0;width:100%}
+#tierPrev td{padding:2px 4px}
+#tierPrev td+td{text-align:right;font-weight:600}
+#tierPrev tr.on{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+#tierPrev p{margin:6px 2px 0;white-space:pre-wrap}
+.heat td.cell{text-align:center;min-width:34px;background:color-mix(in srgb,var(--accent) var(--h),transparent);border:2px solid var(--bg);cursor:default}
+</style>
+</head>
+<body>
+<header>
+  <h1>Set Review Desk</h1>
+  <span id="views"><button data-view="cardsView" aria-pressed="true">Cards</button> <button data-view="tierView" aria-pressed="false">Tier list</button> <button data-view="statsView" aria-pressed="false">Color stats</button></span>
+  <input id="set" placeholder="Set code, e.g. FDN" size="10">
+  <button id="load">Load set</button>
+  <label>Raters: <input id="people" size="18" placeholder="Me, Friend" title="Comma-separated names; each gets a grade and notes box on every card"></label>
+  <input id="q" placeholder="Search name/text" size="14">
+  <select id="color"><option value="">All colors</option><option>W</option><option>U</option><option>B</option><option>R</option><option>G</option><option value="M">Multi</option><option value="C">Colorless</option></select>
+  <select id="rarity"><option value="">All rarities</option><option>common</option><option>uncommon</option><option>rare</option><option>mythic</option></select>
+  <select id="tag" aria-label="Filter by tag"><option value="">All tags</option></select>
+  <datalist id="tagList"></datalist>
+  <select id="sort"><option value="set">Sort: set #</option></select>
+  <select id="dir" aria-label="Sort direction"><option value="auto">Auto</option><option value="asc">Asc</option><option value="desc">Desc</option></select>
+  <select id="scale" aria-label="Grade display"><option value="letter">Grades: A+…F</option><option value="number">Grades: 5.0…0.0</option></select>
+  <span id="status" class="muted"></span>
+</header>
+<main id="tierView" hidden>
+  <div class="row">
+    <label>Rater: <select id="tierSrc"></select></label>
+    <span id="tierRar">Rarity:
+      <label><input type="checkbox" value="common" checked> Common</label>
+      <label><input type="checkbox" value="uncommon" checked> Uncommon</label>
+      <label><input type="checkbox" value="rare" checked> Rare</label>
+      <label><input type="checkbox" value="mythic" checked> Mythic</label>
+    </span>
+  </div>
+  <p class="muted" id="tierHelp"></p>
+  <div class="tablewrap"><div id="tierOut"></div></div>
+  <div id="tierPrev" hidden></div>
+</main>
+<main id="statsView" hidden>
+  <div class="row">
+    <label>Rater: <select id="statSrc"></select></label>
+    <span id="statRar">Rarity:
+      <label><input type="checkbox" value="common" checked> Common</label>
+      <label><input type="checkbox" value="uncommon" checked> Uncommon</label>
+      <label><input type="checkbox" value="rare"> Rare</label>
+      <label><input type="checkbox" value="mythic"> Mythic</label>
+    </span>
+  </div>
+  <p class="muted">Colors use mono-colored cards. A pair's pool is both colors' mono cards plus its two-color gold cards; colorless cards are left out because every deck can play them. Playables are cards graded C+ (3.0) or better.</p>
+  <div id="statsOut"></div>
+</main>
+<main id="cardsView">
+  <details>
+    <summary>Import ratings (friend, LSV, LLU, 17lands…)</summary>
+    <p class="muted">Friend: load the JSON they exported. Others: paste one card per line, <code>Name&lt;tab&gt;Grade</code> or <code>Name: Grade</code>. Grades can be letters (A+…F) or numbers (LSV 0.0–5.0). For 17lands, copy the table from the Card Data page including the header row; the <code>GIH WR</code> column is used.</p>
+    <div class="row"><input type="file" id="friendFile" accept=".json"><button id="export">Export my ratings</button></div>
+    <div class="row"><input id="srcName" placeholder="Source name (e.g. LSV)"></div>
+    <textarea class="paste" id="paste"></textarea>
+    <div class="row"><button id="import">Import pasted ratings</button><span id="importMsg" class="muted"></span></div>
+  </details>
+  <details id="cmp">
+    <summary>Who called it? (rank agreement)</summary>
+    <div class="row">Reference: <select id="ref"></select></div>
+    <div id="cmpOut"></div>
+  </details>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+const GRADES = ['F','D-','D','D+','C-','C','C+','B-','B','B+','A-','A','A+'];
+const KEY = 'setReviewDesk';
+// Opened through server.py: saved to data.json (plus localStorage as fallback). Opened as a file: localStorage only.
+const SERVER = location.protocol.startsWith('http');
+let db;
+function initDb(d) {
+  db = d || { set: '', sets: {} };
+  // People who rate here. Their ratings live in sources[name] like any imported source.
+  // Migrates the old single-user `mine` map into sources[<old name>].
+  if (!db.people) {
+    db.people = [db.me || 'Me'];
+    for (const s of Object.values(db.sets)) if (s.mine) { s.sources[db.people[0]] = { ...s.mine, ...s.sources[db.people[0]] }; delete s.mine; }
+    delete db.me;
+  }
+}
+let saveTimer, saving = false, dirty = false;
+const save = () => {
+  db.savedAt = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(db)) } catch {}
+  if (SERVER) { clearTimeout(saveTimer); saveTimer = setTimeout(push, 300); }
+};
+// One request in flight at a time, so an older copy never lands after a newer one.
+async function push() {
+  if (saving) { dirty = true; return; }
+  saving = true; dirty = false;
+  try {
+    const r = await fetch('data', { method: 'POST', body: JSON.stringify(db) });
+    if (!r.ok) throw new Error(r.status);
+  } catch { $('status').textContent = 'Not saved to data.json: is server.py running?'; }
+  saving = false;
+  if (dirty) push();
+}
+const $ = id => document.getElementById(id);
+const norm = s => s.split(' // ')[0].trim().toLowerCase();
+const cur = () => db.sets[db.set];
+
+// Letters → 0..12, numbers ≤5 → LSV scale stretched to 0..12, bigger numbers (win rates) kept as-is.
+// Only ranks are compared, so mixed scales are fine.
+function score(v) {
+  if (v == null || v === '') return null;
+  const s = String(v).trim().toUpperCase();
+  const i = GRADES.indexOf(s);
+  if (i >= 0) return i;
+  const n = parseFloat(s);
+  if (isNaN(n)) return null;
+  return n <= 5 ? n * 2.4 : n;
+}
+
+// Grades are stored as letters; number view is display only. One number per letter.
+const LSV = { 'A+': 5, A: 4.5, 'A-': 4.2, 'B+': 4, B: 3.5, 'B-': 3.2, 'C+': 3, C: 2.5, 'C-': 2.2, 'D+': 2, D: 1.5, 'D-': 1, F: 0 };
+function gradeOptions(cur) {
+  const desc = GRADES.slice().reverse();
+  if (db.scale !== 'number') return desc.map(g => `<option${cur === g ? ' selected' : ''}>${g}</option>`).join('');
+  return desc.filter((g, i) => i === 0 || LSV[g] !== LSV[desc[i - 1]])
+    .map(g => `<option value="${g}"${cur && LSV[cur] === LSV[g] ? ' selected' : ''}>${LSV[g].toFixed(1)}</option>`).join('');
+}
+
+function ranks(xs) {
+  const idx = xs.map((x, i) => [x, i]).sort((a, b) => a[0] - b[0]), r = [];
+  for (let i = 0; i < idx.length;) {
+    let j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+    for (let k = i; k <= j; k++) r[idx[k][1]] = (i + j) / 2;
+    i = j + 1;
+  }
+  return r;
+}
+function spearman(a, b) {
+  const n = a.length; if (n < 3) return null;
+  const ra = ranks(a), rb = ranks(b), m = (n - 1) / 2;
+  let num = 0, da = 0, dbb = 0;
+  for (let i = 0; i < n; i++) { num += (ra[i] - m) * (rb[i] - m); da += (ra[i] - m) ** 2; dbb += (rb[i] - m) ** 2; }
+  return da && dbb ? num / Math.sqrt(da * dbb) : null;
+}
+
+async function loadSet(code) {
+  code = code.trim().toUpperCase(); if (!code) return;
+  $('status').textContent = 'Loading from Scryfall…';
+  const cards = [];
+  let url = `https://api.scryfall.com/cards/search?order=set&unique=cards&q=${encodeURIComponent(`e:${code} -t:basic`)}`;
+  try {
+    while (url) {
+      const r = await (await fetch(url)).json();
+      if (r.object === 'error') throw new Error(r.details);
+      for (const c of r.data) {
+        const f = c.card_faces?.[0] || c;
+        cards.push({
+          name: c.name, num: parseInt(c.collector_number) || 0, rarity: c.rarity,
+          colors: c.colors || f.colors || [], cmc: c.cmc,
+          pow: f.power ?? null, tou: f.toughness ?? null, artist: c.artist || '', usd: c.prices?.usd ?? null,
+          text: (c.card_faces || [c]).map(x => x.oracle_text || '').join(' '),
+          img: (c.image_uris || f.image_uris || {}).normal || '',
+        });
+      }
+      url = r.has_more && r.next_page;
+    }
+  } catch (e) { $('status').textContent = 'Load failed: ' + e.message; return; }
+  const old = db.sets[code] || { sources: {} };
+  db.sets[code] = { ...old, cards };
+  db.set = code; save();
+  $('status').textContent = `${code}: ${cards.length} cards`;
+  render();
+}
+
+// Scryfall-style sorts: [label, key fn, auto direction]. Missing values always sort last.
+const num = v => { const n = parseFloat(v); return isNaN(n) ? null : n; };
+const RARITY = ['common', 'uncommon', 'rare', 'mythic'];
+const SORTS = {
+  set: ['set #', c => c.num, 1],
+  name: ['name', c => c.name, 1],
+  rarity: ['rarity', c => RARITY.indexOf(c.rarity), -1],
+  color: ['color', c => c.colors.length === 1 ? 'WUBRG'.indexOf(c.colors[0]) : c.colors.length ? 5 : 6, 1],
+  cmc: ['mana value', c => c.cmc, 1],
+  power: ['power', c => num(c.pow), -1],
+  toughness: ['toughness', c => num(c.tou), -1],
+  artist: ['artist', c => c.artist || null, 1],
+  usd: ['price (USD)', c => num(c.usd), -1],
+};
+function sortCards(cards, key, dir) {
+  const [, fn, auto] = SORTS[key] || ['', c => score(rate(key.slice(2), c.name)?.g), -1];
+  const d = dir === 'asc' ? 1 : dir === 'desc' ? -1 : auto;
+  return cards.map(c => [c, fn(c)]).sort(([a, x], [b, y]) =>
+    x == null || y == null ? (x == null) - (y == null) || a.num - b.num
+      : (typeof x === 'string' ? x.localeCompare(y) : x - y) * d || a.num - b.num).map(p => p[0]);
+}
+
+function sourceList() { const s = cur(); return s ? [...new Set([...db.people, ...Object.keys(s.sources)])] : []; }
+function rate(src, name) { return cur().sources[src]?.[norm(name)]; } // {g, n} or undefined
+
+function renderSortAndRef() {
+  const srcs = sourceList(), sortVal = $('sort').value, refVal = $('ref').value;
+  $('sort').innerHTML = Object.entries(SORTS).map(([k, [label]]) => `<option value="${k}">Sort: ${label}</option>`).join('') +
+    srcs.map(s => `<option value="r:${esc(s)}">Sort: ${esc(s)}'s grade</option>`).join('');
+  $('sort').value = [...$('sort').options].some(o => o.value === sortVal) ? sortVal : 'set';
+  $('ref').innerHTML = srcs.map(s => `<option>${esc(s)}</option>`).join('');
+  const guess = srcs.find(s => /17\s*lands/i.test(s));
+  $('ref').value = srcs.includes(refVal) ? refVal : guess || srcs[0] || '';
+}
+
+function renderCompare() {
+  const s = cur(), ref = $('ref').value;
+  if (!s || !ref) { $('cmpOut').innerHTML = '<p class="muted">Load a set to compare.</p>'; return; }
+  const rows = sourceList().filter(x => x !== ref).map(src => {
+    const a = [], b = [];
+    for (const c of s.cards) {
+      const x = score(rate(src, c.name)?.g), y = score(rate(ref, c.name)?.g);
+      if (x != null && y != null) { a.push(x); b.push(y); }
+    }
+    return { src, n: a.length, r: spearman(a, b) };
+  }).sort((p, q) => (q.r ?? -2) - (p.r ?? -2));
+  $('cmpOut').innerHTML = `<table><tr><th>Evaluator</th><th>Spearman vs ${esc(ref)}</th><th>Cards</th></tr>` +
+    rows.map(r => `<tr><td>${esc(r.src)}</td><td>${r.r == null ? '–' : r.r.toFixed(3)}</td><td>${r.n}</td></tr>`).join('') +
+    '</table><p class="muted">1.0 = same order as the reference, 0 = no relation.</p>';
+}
+
+// ---- Color stats ----
+const COLORS = ['W', 'U', 'B', 'R', 'G'];
+const PAIRS = ['WU', 'UB', 'BR', 'RG', 'GW', 'WB', 'UR', 'BG', 'RW', 'GU']; // allied, then enemy
+const pips = cs => [...cs].map(c => `<span class="pip pip-${c}" aria-label="${c}">${c}</span>`).join('');
+// Letter grades use the number scale above (LSV map); pasted numbers/percents are used as-is.
+const gradeVal = g => g in LSV ? LSV[g] : num(g);
+function cardVal(src, c) {
+  if (src !== '*') return gradeVal(rate(src, c.name)?.g);
+  const vs = db.people.map(p => gradeVal(rate(p, c.name)?.g)).filter(v => v != null);
+  return vs.length ? vs.reduce((a, b) => a + b) / vs.length : null;
+}
+function groupStats(cards, src) {
+  const graded = cards.map(c => [c, cardVal(src, c)]).filter(x => x[1] != null);
+  const avg = graded.length ? graded.reduce((a, x) => a + x[1], 0) / graded.length : null;
+  const best = graded.sort((a, b) => b[1] - a[1])[0];
+  return { total: cards.length, n: graded.length, avg, play: graded.filter(x => x[1] >= 3).length, best: best?.[0].name || '' };
+}
+function barChart(title, rows, key, fmt) {
+  const max = Math.max(5, ...rows.map(r => r[key] ?? 0)) || 1;
+  return `<div class="chart"><h3>${title}</h3>` + rows.map(r =>
+    `<div class="bar-row" title="${esc(r.label)}: ${r[key] == null ? 'no grades' : fmt(r[key])} (${r.n} of ${r.total} cards graded)">
+      <span>${pips(r.label)}</span>
+      <div class="track"><div class="bar" style="width:${(r[key] ?? 0) / max * 100}%"></div></div>
+      <span class="val">${r[key] == null ? '–' : fmt(r[key])}</span></div>`).join('') + '</div>';
+}
+// Sort state for the stats tables. Charts follow the table order.
+// rows: key '' = default color order; tags: col null = most-used first, 'tag' = A–Z, number = that column.
+const statSort = { key: '', dir: 1 }, tagSort = { color: { col: null, dir: -1 }, pair: { col: null, dir: -1 } };
+function sortRows(rows) {
+  if (!statSort.key) return rows;
+  const v = r => statSort.key === 'gold' ? r.gold?.avg ?? null : r[statSort.key];
+  return rows.map((r, i) => [r, v(r), i]).sort(([, x, i], [, y, j]) =>
+    x == null || y == null ? (x == null) - (y == null) || i - j : (x - y) * statSort.dir || i - j).map(p => p[0]);
+}
+const arrow = (on, dir) => on ? (dir < 0 ? ' ▼' : ' ▲') : '';
+const sortTh = (label, key) =>
+  `<th><button class="th" data-ss="${key}" aria-sort="${statSort.key === key ? (statSort.dir < 0 ? 'descending' : 'ascending') : 'none'}">${label}${arrow(statSort.key === key, statSort.dir)}</button></th>`;
+$('statsOut').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.ss != null) {
+    const k = b.dataset.ss;
+    if (statSort.key === k) statSort.dir *= -1; else { statSort.key = k; statSort.dir = k ? -1 : 1; }
+    if (!k) statSort.dir = 1;
+  } else if (b.dataset.ts) {
+    const t = tagSort[b.dataset.ts], col = b.dataset.col === 'tag' ? 'tag' : b.dataset.col === '' ? null : +b.dataset.col;
+    if (t.col === col) t.dir *= -1; else { t.col = col; t.dir = col === 'tag' ? 1 : -1; }
+  } else return;
+  renderStats();
+});
+
+function renderStats() {
+  const s = cur(), out = $('statsOut'), sel = $('statSrc');
+  if (!s) { out.innerHTML = '<p class="muted">Load a set to see color stats.</p>'; return; }
+  const prev = sel.value;
+  sel.innerHTML = `<option value="*">All raters (average)</option>` + sourceList().map(x => `<option>${esc(x)}</option>`).join('');
+  sel.value = [...sel.options].some(o => o.value === prev) ? prev : '*';
+  const src = sel.value;
+  const rars = [...$('statRar').querySelectorAll(':checked')].map(i => i.value);
+  const pool = s.cards.filter(c => rars.includes(c.rarity));
+  const key = c => [...c.colors].sort((a, b) => COLORS.indexOf(a) - COLORS.indexOf(b)).join('');
+  const inPair = (c, p) => c.colors.length && c.colors.every(x => p.includes(x));
+  const colorRows = sortRows(COLORS.map(x => ({ label: x, ...groupStats(pool.filter(c => key(c) === x), src) })));
+  const pairRows = sortRows(PAIRS.map(p => ({ label: p, ...groupStats(pool.filter(c => inPair(c, p)), src),
+    gold: groupStats(pool.filter(c => c.colors.length === 2 && inPair(c, p)), src) })));
+  const percent = pool.some(c => (cardVal(src, c) ?? 0) > 5); // 17lands win rates, not grades
+  const fmtAvg = v => percent ? v.toFixed(1) + '%' : v.toFixed(2);
+  const charts = rows => `<div class="charts">${barChart('Average grade', rows, 'avg', fmtAvg)}${percent ? '' : barChart('Playables (C+ or better)', rows, 'play', v => v)}</div>`;
+  const table = (rows, gold) => `<div class="tablewrap"><table><tr>${sortTh('Color', '')}${sortTh('Graded', 'n')}${sortTh('Average', 'avg')}${sortTh('Playables', 'play')}${gold ? sortTh('Gold avg', 'gold') : ''}<th>Best card</th></tr>` +
+    rows.map(r => `<tr><td>${pips(r.label)}</td><td>${r.n}/${r.total}</td><td>${r.avg == null ? '–' : fmtAvg(r.avg)}</td><td>${r.play}</td>${gold ? `<td>${r.gold.avg == null ? '–' : fmtAvg(r.gold.avg)}</td>` : ''}<td>${esc(r.best)}</td></tr>`).join('') + '</table></div>';
+  out.innerHTML = `<h2>Colors</h2>${charts(colorRows)}${table(colorRows)}<h2>Color pairs</h2>${charts(pairRows)}${table(pairRows, true)}` +
+    tagSection(pool, src, key, inPair, fmtAvg);
+}
+
+// Tag × color heatmaps: cell = number of tagged cards, shade = count relative to the busiest cell.
+function tagSection(pool, src, key, inPair, fmtAvg) {
+  const tagsOf = c => cur().tags?.[norm(c.name)] || [];
+  const counts = {};
+  for (const c of pool) for (const t of tagsOf(c)) counts[t] = (counts[t] || 0) + 1;
+  const tags = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+  if (!tags.length) return '<h2>Tags</h2><p class="muted">No tagged cards in this view yet. Add tags on the Cards page.</p>';
+  const heat = (cols, which) => {
+    const st = tagSort[which];
+    let rows = tags.map(t => [t, cols.map(([, fn]) => pool.filter(c => fn(c) && tagsOf(c).includes(t)))]);
+    if (st.col === 'tag') rows.sort(([a], [b]) => a.localeCompare(b) * st.dir);
+    else if (st.col != null) rows.sort(([a, x], [b, y]) => (x[st.col].length - y[st.col].length) * st.dir || counts[b] - counts[a]);
+    else if (st.dir > 0) rows.reverse();
+    const max = Math.max(1, ...rows.flatMap(r => r[1]).map(x => x.length));
+    const th = (label, col) => `<th><button class="th" data-ts="${which}" data-col="${col ?? ''}">${label}${arrow(st.col === col, st.dir)}</button></th>`;
+    return `<div class="tablewrap"><table class="heat"><tr>${th('Tag', 'tag')}${cols.map(([h], j) => th(h, j)).join('')}${th('Total', null)}</tr>` +
+      rows.map(([t, cells]) => `<tr><td>${esc(t)}</td>` + cells.map((cs, j) => {
+        const avg = groupStats(cs, src).avg;
+        const tip = `${t} · ${cols[j][2]}: ${cs.length} card${cs.length === 1 ? '' : 's'}${avg == null ? '' : `, avg ${fmtAvg(avg)}`}\n` + cs.map(c => c.name).join('\n');
+        return `<td class="cell" style="--h:${Math.round(cs.length / max * 55)}%" title="${esc(tip)}">${cs.length || ''}</td>`;
+      }).join('') + `<td class="val">${counts[t]}</td></tr>`).join('') + '</table></div>';
+  };
+  const colorCols = [...COLORS.map(x => [pips(x), c => key(c) === x, x]), ['Multi', c => c.colors.length > 1, 'multicolor'], ['Colorless', c => !c.colors.length, 'colorless']];
+  const pairCols = PAIRS.map(p => [pips(p), c => inPair(c, p), p]);
+  return `<h2>Tags</h2><p class="muted">Cards per tag. Darker = more cards. Hover a cell for the card list and their average grade. Pairs count both colors' mono cards plus the pair's gold cards.</p>
+    <h3>By color</h3>${heat(colorCols, 'color')}<h3>By color pair</h3>${heat(pairCols, 'pair')}`;
+}
+
+// ---- Tier list: grade rows × color columns, like 17lands / LLU. Drag a card to regrade it (raters only). ----
+const nearestGrade = v => GRADES.reduce((a, b) => Math.abs(LSV[b] - v) < Math.abs(LSV[a] - v) ? b : a);
+function tierOf(src, cards) {
+  const vals = new Map(cards.map(c => [c, cardVal(src, c)]));
+  const pct = [...vals.values()].some(v => v > 5);
+  if (!pct) return c => {
+    const g = src === '*' ? null : rate(src, c.name)?.g;
+    return GRADES.includes(g) ? g : vals.get(c) == null ? '' : nearestGrade(vals.get(c));
+  };
+  // 17lands' card_data grading: z-score against the cards shown (population SD, needs 15+ cards).
+  const xs = [...vals.values()].filter(v => v != null), m = xs.reduce((a, b) => a + b, 0) / xs.length;
+  const sd = xs.length >= 15 ? Math.sqrt(xs.reduce((a, b) => a + (b - m) ** 2, 0) / xs.length) : 0;
+  return c => vals.get(c) == null || !sd ? '' : wrGrade((vals.get(c) - m) / sd);
+}
+// Each grade is 1/3 SD wide and C is centered on the mean, so C covers -1/6..+1/6 SD.
+function wrGrade(z) { const i = Math.floor(3 * (z + 2 - 1 / 6)); return i < 0 ? 'F' : i >= GRADES.length ? 'A+' : GRADES[i]; }
+const TIER_COLS = [...COLORS.map(x => [pips(x), c => c.colors.length === 1 && c.colors[0] === x]),
+  ['Multi', c => c.colors.length > 1], ['Colorless', c => !c.colors.length]];
+function renderTier() {
+  const s = cur(), out = $('tierOut'), sel = $('tierSrc');
+  if (!s) { out.innerHTML = '<p class="muted">Load a set to see the tier list.</p>'; return; }
+  const prev = sel.value;
+  sel.innerHTML = `<option value="*">All raters (average)</option>` + sourceList().map(x => `<option>${esc(x)}</option>`).join('');
+  sel.value = [...sel.options].some(o => o.value === prev) ? prev : db.people[0];
+  const src = sel.value, editable = db.people.includes(src);
+  const rars = [...$('tierRar').querySelectorAll(':checked')].map(i => i.value);
+  const cards = s.cards.filter(c => rars.includes(c.rarity)), tier = tierOf(src, cards);
+  $('tierHelp').textContent = (editable ? `Drag cards between rows to change ${src}'s grade.` : 'Read-only view of this source. Pick a rater to drag cards and change grades.') +
+    ' Hover a name to see the card.';
+  const label = g => !g ? '–' : db.scale === 'number' ? LSV[g].toFixed(1) : g;
+  const rows = [...GRADES].reverse().concat('');
+  out.innerHTML = `<div class="tier"><div class="th"></div>${TIER_COLS.map(([h]) => `<div class="th">${h}</div>`).join('')}` +
+    rows.map(g => `<div class="tl" style="background:${g ? `hsl(${GRADES.indexOf(g) * 10} 65% 62%)` : 'var(--line)'}" title="${g ? '' : 'Not graded'}">${label(g)}</div>` +
+      TIER_COLS.map(([, fn]) => `<div data-g="${g}">` + cards.filter(c => fn(c) && tier(c) === g).map(c => {
+        const r = src === '*' ? null : rate(src, c.name);
+        return `<span class="tc r-${c.rarity}" data-k="${esc(norm(c.name))}" data-img="${esc(c.img)}" data-note="${esc(r?.n || '')}" draggable="${editable}">${esc(c.name)}</span>`;
+      }).join('') + '</div>').join('')).join('') + '</div>';
+}
+// Hover preview: one floating image beside the cursor, flipped to stay on screen.
+$('tierOut').addEventListener('mouseover', e => {
+  const t = e.target.closest('.tc'), p = $('tierPrev');
+  if (!t) return p.hidden = true;
+  // Every source's grade for this card; the one the tier list shows is highlighted.
+  const k = t.dataset.k, sel = $('tierSrc').value, show = g => GRADES.includes(g) && db.scale === 'number' ? LSV[g].toFixed(1) : g;
+  const rows = sourceList().map(s => [s, cur().sources[s]?.[k]?.g]).filter(([, g]) => g)
+    .map(([s, g]) => `<tr${s === sel ? ' class="on"' : ''}><td>${esc(s)}</td><td>${esc(show(g))}</td></tr>`).join('');
+  p.innerHTML = `<img src="${esc(t.dataset.img)}" alt=""><div>` +
+    (rows ? `<table>${rows}</table>` : '<p class="muted">No grades yet.</p>') +
+    (t.dataset.note.trim() ? `<p>${esc(t.dataset.note)}</p>` : '') + '</div>';
+  p.hidden = false;
+});
+$('tierOut').addEventListener('mousemove', e => {
+  const p = $('tierPrev'); if (p.hidden) return;
+  const w = p.offsetWidth, x = e.clientX + 16 + w > innerWidth ? e.clientX - w - 16 : e.clientX + 16;
+  p.style.left = x + 'px'; p.style.top = Math.max(8, Math.min(e.clientY - 120, innerHeight - p.offsetHeight - 8)) + 'px';
+});
+$('tierOut').addEventListener('mouseleave', () => $('tierPrev').hidden = true);
+$('tierOut').addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', e.target.dataset.k || ''));
+$('tierOut').addEventListener('dragover', e => { const d = e.target.closest('[data-g]'); if (d) { e.preventDefault(); d.classList.add('over'); } });
+$('tierOut').addEventListener('dragleave', e => e.target.closest('[data-g]')?.classList.remove('over'));
+$('tierOut').addEventListener('drop', e => {
+  const d = e.target.closest('[data-g]'), k = e.dataTransfer.getData('text/plain'), src = $('tierSrc').value;
+  if (!d || !k || !db.people.includes(src)) return;
+  e.preventDefault();
+  const r = (cur().sources[src] ??= {})[k] ??= {};
+  if (d.dataset.g) r.g = d.dataset.g; else delete r.g;
+  save(); renderTier();
+});
+$('tierSrc').onchange = $('tierRar').onchange = renderTier;
+$('tierOut').addEventListener('dragstart', () => $('tierPrev').hidden = true);
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`); }
+
+function render() {
+  renderSortAndRef(); renderCompare();
+  if (!$('statsView').hidden) renderStats();
+  if (!$('tierView').hidden) renderTier();
+  const s = cur(), grid = $('grid');
+  if (!s) { grid.innerHTML = '<p class="muted">Enter a set code (e.g. FDN, or the code of the set being spoiled) and press Load set.</p>'; return; }
+  renderTagOptions();
+  const q = $('q').value.toLowerCase(), col = $('color').value, rar = $('rarity').value, srt = $('sort').value, tag = $('tag').value;
+  const tagsOf = c => s.tags?.[norm(c.name)] || [];
+  let cards = s.cards.filter(c =>
+    (!q || (c.name + ' ' + c.text + ' ' + tagsOf(c).join(' ')).toLowerCase().includes(q)) &&
+    (!rar || c.rarity === rar) &&
+    (!tag || (tag === '-' ? !tagsOf(c).length : tagsOf(c).includes(tag))) &&
+    (!col || (col === 'M' ? c.colors.length > 1 : col === 'C' ? !c.colors.length : c.colors.length === 1 && c.colors[0] === col)));
+  cards = sortCards(cards, srt, $('dir').value);
+  const others = sourceList().filter(x => !db.people.includes(x));
+  grid.innerHTML = cards.map(c => {
+    const editors = db.people.map((p, i) => {
+      const m = rate(p, c.name) || {};
+      return `<div class="rater"><div class="who">
+        <span>${esc(p)}</span>
+        <select data-p="${i}" data-f="g" aria-label="${esc(p)}'s grade for ${esc(c.name)}"><option value="">–</option>${gradeOptions(m.g)}</select></div>
+        <textarea data-p="${i}" data-f="n" placeholder="${esc(p)}'s notes" aria-label="${esc(p)}'s notes for ${esc(c.name)}">${esc(m.n || '')}</textarea></div>`;
+    }).join('');
+    const chips = others.map(src => { const r = rate(src, c.name); return r ? `<span class="chip" title="${esc(r.n || '')}">${esc(src)} <b>${esc(r.g)}</b></span>` : ''; }).join('');
+    return `<div class="card" data-k="${esc(norm(c.name))}">
+      <img loading="lazy" src="${c.img}" alt="${esc(c.name)}">
+      <div class="tagbox"><span class="tagchips">${tagChips(norm(c.name))}</span>
+        <input data-f="tagadd" list="tagList" placeholder="+ tag" aria-label="Add tag to ${esc(c.name)}"></div>
+      ${editors}
+      <div class="chips">${chips}</div></div>`;
+  }).join('') || '<p class="muted">No cards match.</p>';
+}
+
+// Tags are shared by all raters: sets[code].tags[card] = ['removal', ...].
+const DEFAULT_TAGS = ['removal', 'trick', 'bomb', 'fixing', 'evasion', 'card advantage', 'counterspell', 'build-around', 'sideboard'];
+function renderTagOptions() {
+  const used = [...new Set(Object.values(cur()?.tags || {}).flat())].sort();
+  const prev = $('tag').value;
+  $('tag').innerHTML = '<option value="">All tags</option><option value="-">Untagged</option>' + used.map(t => `<option>${esc(t)}</option>`).join('');
+  $('tag').value = [...$('tag').options].some(o => o.value === prev) ? prev : '';
+  $('tagList').innerHTML = [...new Set([...used, ...DEFAULT_TAGS])].map(t => `<option value="${esc(t)}">`).join('');
+}
+// Tag chips: click the name to filter by it, × to remove. The input adds one tag at a time,
+// so the suggestion list matches whatever is typed.
+const tagChips = k => (cur().tags?.[k] || []).map(t =>
+  `<span class="tag"><button data-tag="${esc(t)}" title="Show only “${esc(t)}” cards">${esc(t)}</button><button data-rm="${esc(t)}" aria-label="Remove tag ${esc(t)}">×</button></span>`).join('');
+function changeTags(card, fn) {
+  const k = card.dataset.k, all = cur().tags ??= {};
+  const tags = [...new Set(fn(all[k] || []))];
+  if (tags.length) all[k] = tags; else delete all[k];
+  save(); card.querySelector('.tagchips').innerHTML = tagChips(k); renderTagOptions();
+}
+function addTag(input) {
+  const t = input.value.replace(/,/g, '').trim().toLowerCase(); input.value = '';
+  if (t) changeTags(input.closest('.card'), tags => [...tags, t]);
+}
+$('grid').addEventListener('keydown', e => {
+  if (e.target.dataset.f === 'tagadd' && (e.key === 'Enter' || e.key === ',')) { e.preventDefault(); addTag(e.target); }
+});
+$('grid').addEventListener('change', e => { if (e.target.dataset.f === 'tagadd') addTag(e.target); }); // leaving the box keeps what was typed
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.rm) changeTags(b.closest('.card'), tags => tags.filter(t => t !== b.dataset.rm));
+  if (b.dataset.tag) { $('tag').value = b.dataset.tag; render(); window.scrollTo(0, 0); }
+});
+
+// One delegated listener for all grade/note edits.
+$('grid').addEventListener('input', e => {
+  const { f, p } = e.target.dataset, k = e.target.closest('.card')?.dataset.k; if (!f || !k) return;
+  if (f === 'tagadd') { // picking a suggestion inserts it as replacement text: add it right away
+    if (e.inputType === 'insertReplacementText' || e.inputType == null) addTag(e.target);
+    return;
+  }
+  const src = cur().sources[db.people[p]] ??= {};
+  (src[k] ??= {})[f] = e.target.value; save(); renderCompare();
+});
+
+function parsePaste(text) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim()), out = {};
+  const head = lines[0]?.split('\t') || [];
+  const wr = head.findIndex(h => /GIH\s*WR/i.test(h));
+  const nameCol = Math.max(0, head.findIndex(h => /^name$/i.test(h.trim())));
+  if (wr >= 0) { // 17lands table
+    for (const l of lines.slice(1)) {
+      const c = l.split('\t'), v = parseFloat(c[wr]);
+      if (c[nameCol] && !isNaN(v)) out[norm(c[nameCol])] = { g: v.toFixed(1) + '%' };
+    }
+    return out;
+  }
+  for (const l of lines) {
+    // A tab is the unambiguous separator, so names like "70,000 Light-Years" survive.
+    const m = l.match(/^([^\t]+)\t\s*([A-F][+-]?|\d+(?:\.\d+)?)(?=\s|$)\s*(.*)$/i) ||
+      l.match(/^(.+?)\s*(?:\t|:|;|,| - )\s*([A-F][+-]?|\d+(?:\.\d+)?)(?=\s|$)\s*(.*)$/i);
+    if (m) out[norm(m[1])] = { g: m[2].toUpperCase(), n: m[3].replace(/^[\s\-–:,]+/, '') };
+  }
+  return out;
+}
+
+$('import').onclick = () => {
+  const s = cur(), name = $('srcName').value.trim();
+  if (!s) return $('importMsg').textContent = 'Load a set first.';
+  if (!name) return $('importMsg').textContent = 'Give the source a name.';
+  const parsed = parsePaste($('paste').value), known = new Set(s.cards.map(c => norm(c.name)));
+  const hits = Object.keys(parsed).filter(k => known.has(k)).length;
+  s.sources[name] = parsed; save();
+  $('importMsg').textContent = `${name}: ${Object.keys(parsed).length} lines read, ${hits} matched cards in ${db.set}.`;
+  $('paste').value = ''; render();
+};
+
+$('export').onclick = () => {
+  const s = cur(); if (!s) return;
+  const raters = Object.fromEntries(db.people.map(p => [p, s.sources[p] || {}]));
+  const blob = new Blob([JSON.stringify({ set: db.set, raters, tags: s.tags || {} }, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `${db.set}-ratings.json`; a.click();
+};
+
+$('friendFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (!db.sets[d.set]) await loadSet(d.set);
+    const raters = d.raters || { [d.who]: d.ratings }; // d.who/d.ratings = old single-person format
+    Object.assign(db.sets[d.set].sources, raters);
+    const tags = db.sets[d.set].tags ??= {}; // merge: union of both files' tags per card
+    for (const [k, t] of Object.entries(d.tags || {})) tags[k] = [...new Set([...(tags[k] || []), ...t])];
+    db.set = d.set; save(); render();
+    $('importMsg').textContent = `Imported ${Object.keys(raters).join(', ')} for ${d.set}.`;
+  } catch (err) { $('importMsg').textContent = 'Not a valid export file: ' + err.message; }
+  e.target.value = '';
+};
+
+$('load').onclick = () => loadSet($('set').value);
+$('set').onkeydown = e => { if (e.key === 'Enter') loadSet($('set').value); };
+// Renaming a rater keeps their ratings: sources are re-keyed by position.
+$('people').onchange = e => {
+  const names = [...new Set(e.target.value.split(',').map(x => x.trim()).filter(Boolean))];
+  if (!names.length) { e.target.value = db.people.join(', '); return; }
+  for (const s of Object.values(db.sets)) names.forEach((n, i) => {
+    const old = db.people[i];
+    if (old && old !== n && s.sources[old] && !s.sources[n]) { s.sources[n] = s.sources[old]; delete s.sources[old]; }
+  });
+  db.people = names; e.target.value = names.join(', '); save(); render();
+};
+for (const id of ['q', 'color', 'rarity', 'tag', 'sort', 'dir']) $(id).addEventListener('input', render);
+$('ref').onchange = renderCompare;
+$('views').onclick = e => {
+  const v = e.target.dataset?.view; if (!v) return;
+  for (const b of $('views').children) { $(b.dataset.view).hidden = b !== e.target; b.setAttribute('aria-pressed', b === e.target); }
+  render();
+};
+$('statSrc').onchange = $('statRar').onchange = renderStats;
+$('scale').onchange = e => { db.scale = e.target.value; save(); render(); };
+(async () => {
+  // Newest copy wins: covers edits made in this browser before the server existed, or a save the server missed.
+  let local = null, remote = null;
+  try { local = JSON.parse(localStorage.getItem(KEY)) } catch {}
+  if (SERVER) try { remote = await (await fetch('data')).json() } catch { $('status').textContent = 'Could not read data.json'; }
+  const useLocal = local && (local.savedAt || 0) > (remote?.savedAt || 0) || !remote;
+  initDb(useLocal ? local : remote);
+  if (SERVER && useLocal && local) save();
+  $('people').value = db.people.join(', '); $('set').value = db.set; $('scale').value = db.scale || 'letter';
+  render();
+  if (cur() && !('artist' in cur().cards[0])) loadSet(db.set); // cards cached before power/artist/price existed
+})();
+</script>
+</body>
+</html>

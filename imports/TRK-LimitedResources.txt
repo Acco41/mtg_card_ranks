@@ -1,0 +1,201 @@
+Hemmer, Fixing What Is Broken	B — spacecraft enabler that loots
+Constable Odo	B+ — good at any point in the game
+Lore, Positronic Provocateur	C — fine, wants you to care about modes
+Seven of Nine	B — build-around B; card per dilemma
+The Duras Sisters	B — easy two-for-one 2-drop
+L'Rell, Fierce Visionary	B — split B/B-; must-answer token engine
+Dal R'El, Augment Orphan	C+ — fine in RG, not much of a payoff
+Cleveland Booker, Empath	D — fragile 4-mana 2/2; bad when behind
+Phlox, Unorthodox Doctor	C+ — build-around C+; a bit clunky
+The Doctor, EMH	B — build-around B; the 5-drop GW wants
+Locutus, the One Who Speaks	B+ — anthem or instant 2-damage removal
+Zero, Incorporeal Sensate	B — Elite Spellbinder-like
+Spock, Always Your Friend	B+ — simple, powerful UR card
+Gray and Adira, Forever Joined	C — high ceiling, too fragile and conditional
+Vash, Freelance Archaeologist	B — works in any BG deck
+Daniels, Temporal Agent	B — Gravedigger with upside
+Worf, Honor-Bound Warrior	D — needs counters to matter
+Kirk, Commanding Officer	B- — fine if the RW deck works
+The Traveler	C+ — free-rolls on other UG cards
+D'Vana Tendi, Optimistic Ensign	C — playable, unexciting
+Command Subadjunct	C — fine aggressive artifact 1-drop
+Emergency Medical Hologram	C — cheap enabler across archetypes
+Set Phasers to . . .	C — flexible stun or kill
+70,000 Light-Years from Home	C — split C+/D; giving a land is a real cost
+Assembly Specialist	C+ — could be B-; always plays well
+Brad Boimler, Eager Ensign	B- — 2/2 lifelink with upside
+Command Decision	C+ — solid middle-ground removal
+Oberth-Class Starship	C — replaces itself; fine card
+Picard, Leading by Example	B- — sets up good attacks
+Pure Energy	D — build-around C with counters/ETBs
+Shields Up!	C — protection plus a counter
+Tactical Officer	C- — weak payoff
+Test of Conviction	B- — mostly a team pump sorcery
+There's Coffee in that Nebula	D — hopeful build-around
+Vexing Drone	C- — filler
+Andromedan Automatons	C+ — split C+/B-; B- once you have three
+Conquest Mission	B — build-around B; needs 12+ artifacts
+Hologram Janeway	C — build-around C/C+
+Malfunctioning Holodeck	B — Oblivion Ring with ward 2
+Pet Sehlat	C — good blocker, fine attacker
+Rutherford, Upgraded Ensign	B — card advantage across three themes
+The Measure of a Man	C — split C/C+; temporary removal plus Clue
+DOT-7 Repair Squad	D — underperforming 4-mana flier
+Dr. McCoy, Surly Surgeon	D — bad if it dies first
+Federation Field Medic	C- — C+ in the counters deck
+Ghost of Illyria	B- — flier with flicker value
+U.S.S. Excelsior, Cutting Edge	B- — removal that becomes a flier
+Free Borg Revolutionaries	C+ — landcycler supporting white themes
+Saavik, Stoic Student	B — split B/B+; flash removal on a body
+Shuttle Ace	D — doesn't fit any deck
+Una Chin-Riley, Number One	C+ — exalted-style attacker, great blocker
+Federation Probe	C+ — versatile 1-drop
+Marooned	C+ — maybe B-; efficient when cast for 1
+Open Communications	D+ — needs beam-me-up value engines
+Vulcan Mind-Meld	D — fun but weak
+Cloistered Telepath	C- — fine filler
+Data, New Life	B — split B-/B; fine with any outcome on turn 2
+Energize	C+ — split C+/B-; double bounce with beam me up
+Highly Illogical	D — bad on the draw
+Jett Reno, Problem Solver	B- — dilemma payoff
+Starfleet Spanner Jockey	D+ — some decks want it
+Test of Priorities	C+ — flexible card draw or save
+Anthropological Mission	B — build-around B for heavy spells decks
+Consider the Prime Directive	C — split C/C-; flexible
+Melkotian Adjudicator	D — first counter doesn't win combats
+Suurok-Class Science Vessel	D+ — inefficient cards
+Suus Mahna Practitioner	D+ — no letter given; doesn't do enough
+Those Old Scientists	D- — too slow
+Zefram Cochrane, Warp Pioneer	B+ — build-around B+ for artifacts
+Cetacean Ops	D — too expensive
+Emergency Holographic Crew	D — C with good spacecraft to return
+Ensign Pavel Chekov	C+ — build-around C+/B- for SNW
+Enterprise NX-01	C+ — build-around B in spacecraft
+Guidance Failure	C+ — always solid
+Make It So	C+ — strong common
+Dominion Saboteur	C+ — split C/C+; 5-mana clone
+Hoshi Sato, Exolinguist	B — split B/B+; card engine with beam me up
+Interstellar Effigy	B+ — best blue common pick
+Rules of Acquisition	F — only good with Kobayashi Maru
+Humpback Whales	C+ — landcycler
+V'Ger, the Intruder	C+ — split C+/build-around B; ramp finisher
+Cloak and Phaser	B+ — build-around B+ for SNW
+A Good Day to Die	D+ — high end of D+
+Relentless Drednok	C+ — hits all the notes
+Storied Veteran	C+ — free value
+Test of Loyalty	C — cycles or Raise Dead
+Battle-Scarred Survivalist	C — super playable
+Collective Drone	C+ — artifact deck only
+De-evolve	B — very good removal
+Eject the Warp Core	B- — one of the better removal spells
+Pattern Buffer Preservation	C — fits most decks
+Resistance Is Futile	B+ — removal or unearth
+Tal Shiar Operative	C- — fits dilemma decks only
+Tell Me What You See	B — build-around B for dilemmas
+Tenacious Drone	C+ — good in artifact and sac decks
+Automated Warfare System	D+ — cursed 3-mana 2/2 flier
+Bat'leth	B- — removal that stays as equipment
+Commander Raffi Musiker	C- — better with leave-graveyard payoffs
+D'Ghor Bloodletter	B- — sweep tokens or edict
+Fugitive Listener	C+ — better later in the game
+Impossible Choice	C — neither mode exciting
+Organic Avulsion Unit	B — build-around B; team menace
+Stray from History	C — recursion mode is the draw
+Vengeance Mission	C+ — build-around; split B/C+
+Assault Drone	C — build-around C
+Blastoneuron	B — build-around B for BG
+He's Dead, Jim	B — solid removal
+Obsidian Order Operative	D — build-around C for dilemmas
+Cha'DIch Investigator	D — C power, D priority
+Gabriel Lorca, Mirror Menace	C+ — long-game value
+Hive Mind Coprocessor	B — build-around B for artifacts
+In the Pale Moonlight	B+ — pure value
+Rogue Artificial Intelligence	C+ — best landcycler of the cycle
+Khaaaaaaaaaaaannn!	B — efficient instant exile removal
+Planetary Bombardment	B- — Flame Slash for one when set up
+Starfleet Security	D — C- in sacrifice decks
+Beckett Mariner, Impetuous Ensign	C+ — 2/1 first strike
+Boarding Action	D — can grow into a C
+Captain's Tutelage	D — weak trick
+Munitions Enthusiast	B — pushed 2-drop
+Perils of the Past	C — maindeckable artifact removal
+Planetary Patrol	C — split C/C-
+Reckless Impulse	C — plays as a C, draft as a D
+Savvy Profiteer	C+ — one of the better red commons
+Test of Identity	D — only with 3-4 Klingons
+The Naked Time	D- — closer to F
+Transporter Malfunction	B+ — excellent removal, can go face
+Academy Instructor	B — B in UR, C/C+ elsewhere
+Cantankerous Captain	C- — split D/C
+Captain Michael Burnham	C+ — solid aggressive card
+Plasma Cascade	B- — can go face
+Red Alert!	D — Trumpet Blast
+Sarcophagus, Ship of the Dead	C+ — good in token and 8-power decks
+Tal Shiar Analyst	D — dies to everything
+Targ Wrangler	C+ — split B-/C; brutal drawback
+Dahar Master	C — solid in RB
+Erica Ortegas, Plucky Pilot	B — build-around B for landfall
+Exploratory Mission	B- — split B/B-
+La'An Noonien-Singh, Security	C+ — gets one good attack in
+Genesis Effect	C+ — instant removal with landfall
+Khan, Despot by Design	B — great
+Silicate Surveyor	C — maybe C-
+Horta	C+ — landcycler
+Ravenous Cosmozoan	B — build-around B for spells
+I'm a Doctor, Not a . . .	D — weak trick
+Moopsy	C — fine
+Test of Courage	D — sideboard B
+Astute Terraformer	C- — C in SNW, bad elsewhere
+Common Goal	C+ — two creatures make it safe
+First Contact	C — split C/C-; BG and SNW
+Jake Sisko, War Correspondent	B- — good on both sides
+Neelix, Moral Support	C — split C/C-
+Xenobotanist	C+ — great for SNW fixing
+Adversary by Algorithm	C+ — assumes beam me up is positive
+Amok Time	C — bad if the fight mode isn't good
+Dathon and Picard at El-Adrel	D — not even a good sideboard card
+David and Carol Marcus, Creators	B+ — great value
+Dominion Supervisor	C — fine in counters/8-power
+Final Frontier	C — build-around C
+Saru, Unthreatened	D+ — cursed 3-mana stat line
+Support Mission	D — too slow
+Sylvia Tilly, Joy of Discovery	B — solid recurring value
+Temporal Conqueror	C+ — one of the top commons
+Warp Speed	D — too expensive
+Xindi Surveyors	D — C in heavy landfall
+Culber and Stamets, Star-Crossed	C+ — maybe B-
+Dominion Assault Force	D — C power, D priority
+Saurian Explorer	C — higher upside than Assault Force
+U.S.S. Voyager, Lone Wanderer	C+ — B in UG/RG, D or worse in GW
+Mugato	C- — split D+/C
+Photosynthetic Physician	C- — D outside graveyard decks
+Syndicate Liquidators	B- — must-kill
+Cold-Blooded Crew	C+ — landcycler
+Hologram Stalker	B+ — Sun Titan plus Grave Titan
+Species 8472	B — split B/B-
+Tricorder	C — split C/C-
+Cybernetic Specialist	D — a bit narrow
+Isolinear Processor	D — too slow
+Tea, Earl Grey, Hot	D+ — split D/D+
+Type-2 Phaser	C+ — good with 1/1 tokens
+Warp Core	C — fits many places
+Class-F Shuttlecraft	D — doesn't help SNW or landfall
+Combadge	D — two artifacts in one card
+Sickbay	C — build-around C for counters
+U.S.S. Cerritos, Following Up	B — lots of material
+Artificial Anomaly	B- — anomaly lands; higher in SNW
+Gaseous Anomaly	B- — anomaly lands; higher in SNW
+Spatial Anomaly	B- — anomaly lands; higher in SNW
+Subspace Anomaly	B- — anomaly lands; higher in SNW
+Temporal Anomaly	B- — anomaly lands; higher in SNW
+Andoria	C+ — gain land; great for SNW
+Bajor	C+ — gain land; great for SNW
+Cardassia Prime	C+ — gain land; great for SNW
+Earth, Sector 001	C+ — gain land; great for SNW
+Ferenginar	C+ — gain land; great for SNW
+Orion	C+ — gain land; great for SNW
+Qo'noS	C+ — gain land; great for SNW
+Risa	C+ — gain land; great for SNW
+Romulus	C+ — gain land; great for SNW
+Vulcan	C+ — gain land; great for SNW
+Unexplored Territory	C — better in RG landfall
